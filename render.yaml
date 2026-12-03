@@ -3,7 +3,7 @@ services:
     name: ajaia-collab-docs
     runtime: node
     plan: free
-    buildCommand: npm run install:all && npm run build
+    buildCommand: NPM_CONFIG_PRODUCTION=false npm run install:all && npm run build
     startCommand: npm start
     envVars:
       - key: NODE_VERSION

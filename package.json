@@ -13,7 +13,7 @@
     "build:server": "cd server && npm run build",
     "start": "cd server && npm start",
     "test": "cd server && npm test",
-    "install:all": "npm install && cd client && npm install && cd ../server && npm install"
+    "install:all": "npm install --include=dev && cd client && npm install --include=dev && cd ../server && npm install --include=dev"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
