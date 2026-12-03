@@ -14,6 +14,12 @@ initializeDatabase();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Render terminates TLS at the proxy. Without this, express-session will not
+// set Secure cookies because req.secure is false on the internal HTTP socket.
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 app.use(express.json());
 app.use(cookieParser());
 app.use(session({
@@ -23,6 +29,7 @@ app.use(session({
   cookie: {
     secure: process.env.NODE_ENV === 'production',
     httpOnly: true,
+    sameSite: 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
   }
 }));
